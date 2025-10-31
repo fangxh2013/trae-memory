@@ -1,5 +1,18 @@
 # API 参考
 
+TRAE Memory 提供了完整的 MCP (Model Context Protocol) 工具接口，支持基础对话记录、增强版上下文管理和自动化输入记忆机制。
+
+## 🧠 输入记忆机制 API
+
+输入记忆机制是 TRAE Memory 的核心功能，提供以下关键 API：
+
+- **`auto_log_input`**: 自动记录用户输入和上下文
+- **`recover_memory`**: 智能恢复相关历史记忆
+- **`manage_context`**: 动态管理上下文状态
+- **`manage_tasks`**: 跟踪和管理开发任务
+
+详细技术说明请参考：[输入记忆机制详解](./input-memory-mechanism.md)
+
 ## MCP 工具接口
 
 ### 基础工具

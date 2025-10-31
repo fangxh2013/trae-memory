@@ -5,7 +5,7 @@
 ## 🤝 如何贡献
 
 ### 报告问题
-- 使用 [GitHub Issues](https://github.com/your-username/trae-memory-pro/issues) 报告 bug
+- 使用 [GitHub Issues](https://github.com/your-username/trae-memory/issues) 报告 bug
 - 提供详细的重现步骤
 - 包含系统信息和错误日志
 
@@ -48,8 +48,8 @@ test(unit): add context manager tests
 
 ### 设置
 ```bash
-git clone https://github.com/your-username/trae-memory-pro.git
-cd trae-memory-pro
+git clone https://github.com/your-username/trae-memory.git
+cd trae-memory
 npm install
 npm run dev:auto
 ```

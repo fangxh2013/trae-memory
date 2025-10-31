@@ -1,0 +1,30 @@
+[
+  {
+    "id": "mhehooluzvn9o49ea5f",
+    "title": "实现用户登录功能",
+    "description": "创建登录表单和认证逻辑",
+    "status": "in_progress",
+    "priority": "high",
+    "project": "auth-service",
+    "tags": [
+      "frontend",
+      "auth"
+    ],
+    "createdAt": "2025-10-31T06:45:41.394Z",
+    "updatedAt": "2025-10-31T06:45:41.395Z"
+  },
+  {
+    "id": "mhehoolux8yd277dzsn",
+    "title": "优化数据库查询",
+    "description": "添加索引和查询优化",
+    "status": "in_progress",
+    "priority": "medium",
+    "project": "auth-service",
+    "tags": [
+      "backend",
+      "database"
+    ],
+    "createdAt": "2025-10-31T06:45:41.394Z",
+    "updatedAt": "2025-10-31T06:45:41.394Z"
+  }
+]

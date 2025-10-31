@@ -1,7 +1,24 @@
 # 用户指南
 
+TRAE Memory 为 TRAE IDE 提供智能记忆管理功能，其中**输入记忆机制**是核心特性，能够自动记录、分析和恢复您的开发历史，让 AI 助手具备强大的上下文感知能力。
+
+## 🧠 输入记忆机制快速上手
+
+### 核心优势
+- **🔄 零配置自动记录**: 启动后自动捕获所有 Builder 输入
+- **🧠 智能上下文恢复**: Context 重置时自动恢复相关历史
+- **📊 动态资源管理**: 实时监控 token 使用，防止溢出
+- **📋 任务状态跟踪**: 自动识别和跟踪开发任务进度
+
+### 快速体验
+1. 启动自动化版本：`npm run start:auto`
+2. 在 TRAE IDE Builder 中输入任何内容
+3. 系统自动记录并分析您的输入
+4. 当 Context 接近限制时，自动恢复相关历史
+
 ## 📖 目录
 
+- [输入记忆机制详解](#输入记忆机制详解)
 - [安装配置](#安装配置)
 - [基础使用](#基础使用)
 - [版本对比](#版本对比)
@@ -17,8 +34,8 @@
 
 ### 快速安装
 ```bash
-git clone https://github.com/your-username/trae-memory-pro.git
-cd trae-memory-pro
+git clone https://github.com/your-username/trae-memory.git
+cd trae-memory
 npm install
 ```
 
@@ -30,10 +47,10 @@ npm install
 ```json
 {
   "mcpServers": {
-    "trae-memory-pro": {
+    "trae-memory": {
       "command": "node",
-      "args": ["index-auto.js"],
-      "cwd": "/path/to/trae-memory-pro",
+      "args": ["index.js"],
+      "cwd": "/path/to/trae-memory",
       "env": {
         "AUTO_RECORD": "true",
         "CONTEXT_THRESHOLD": "0.8",
@@ -45,6 +62,74 @@ npm install
 ```
 
 3. 重启 TRAE IDE
+
+## 输入记忆机制详解
+
+### 🔄 自动记录功能
+
+输入记忆机制会自动捕获您在 TRAE IDE Builder 中的所有输入：
+
+```javascript
+// 自动记录的信息包括：
+{
+  input: "创建一个 React 组件",
+  source: "builder",
+  project: "my-react-app",
+  files: ["src/components/"],
+  estimatedTokens: 150,
+  timestamp: "2025-10-31T06:51:00Z"
+}
+```
+
+### 🧠 智能记忆恢复
+
+当 Context 接近限制或重置时，系统会智能恢复相关历史：
+
+1. **关键词匹配**: 基于当前输入的关键词检索相关历史
+2. **项目关联**: 优先恢复同项目的相关记录
+3. **时间权重**: 近期记录具有更高优先级
+4. **上下文相关性**: 分析语义相关性进行智能筛选
+
+### 📊 上下文管理
+
+系统实时监控 token 使用情况：
+
+- **绿色状态** (< 60%): 正常使用
+- **黄色警告** (60-80%): 接近限制
+- **红色临界** (> 80%): 即将溢出，触发自动恢复
+
+### 📋 任务跟踪
+
+自动识别和跟踪开发任务：
+
+```javascript
+// 自动创建的任务示例
+{
+  id: "task-001",
+  content: "实现用户认证功能",
+  status: "in_progress",
+  priority: "high",
+  project: "my-app",
+  createdAt: "2025-10-31T06:51:00Z"
+}
+```
+
+### 🎯 使用场景
+
+1. **长期开发项目**: 保持开发上下文的连续性
+2. **复杂功能实现**: 记录实现过程和决策历史
+3. **团队协作**: 共享项目相关的开发历史
+4. **学习记录**: 保存学习过程和解决方案
+
+### ⚙️ 个性化配置
+
+```bash
+# 环境变量配置
+export AUTO_RECORD=true              # 启用自动记录
+export CONTEXT_THRESHOLD=0.8         # 设置警告阈值
+export TOKEN_ESTIMATION=true         # 启用 token 估算
+export MAX_HISTORY=1000              # 最大历史记录数
+```
 
 ## 基础使用
 

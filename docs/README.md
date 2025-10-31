@@ -18,8 +18,8 @@
 
 ### 安装
 ```bash
-git clone https://github.com/your-username/trae-memory-pro.git
-cd trae-memory-pro
+git clone https://github.com/your-username/trae-memory.git
+cd trae-memory
 npm install
 ```
 
@@ -39,10 +39,10 @@ npm run start:enhanced
 ```json
 {
   "mcpServers": {
-    "trae-memory-pro": {
+    "trae-memory": {
       "command": "node",
       "args": ["index-auto.js"],
-      "cwd": "/path/to/trae-memory-pro",
+      "cwd": "/path/to/trae-memory",
       "env": {
         "AUTO_RECORD": "true",
         "CONTEXT_THRESHOLD": "0.8"

@@ -8,7 +8,9 @@
         "mcpServers": {
           "trae-memory": {
             "command": "node",
-            "args": ["/absolute/path/to/trae-memory/index.js"],
+            "args": [
+              "/absolute/path/to/trae-memory/src/servers/index.js"
+            ],
             "cwd": "/absolute/path/to/trae-memory",
             "env": {
               "NODE_ENV": "production"
@@ -24,7 +26,9 @@
         "mcpServers": {
           "trae-memory-enhanced": {
             "command": "node",
-            "args": ["/absolute/path/to/trae-memory/index-enhanced.js"],
+            "args": [
+              "/absolute/path/to/trae-memory/src/servers/enhanced.js"
+            ],
             "cwd": "/absolute/path/to/trae-memory",
             "env": {
               "NODE_ENV": "production",
@@ -41,7 +45,9 @@
         "mcpServers": {
           "trae-memory-auto": {
             "command": "node",
-            "args": ["/absolute/path/to/trae-memory/index-auto.js"],
+            "args": [
+              "/absolute/path/to/trae-memory/src/servers/auto.js"
+            ],
             "cwd": "/absolute/path/to/trae-memory",
             "env": {
               "NODE_ENV": "production",
@@ -60,7 +66,9 @@
         "mcpServers": {
           "trae-memory-dev": {
             "command": "node",
-            "args": ["/absolute/path/to/trae-memory/index-enhanced.js"],
+            "args": [
+              "/absolute/path/to/trae-memory/index-enhanced.js"
+            ],
             "cwd": "/absolute/path/to/trae-memory",
             "env": {
               "NODE_ENV": "development",
@@ -78,12 +86,16 @@
         "mcpServers": {
           "trae-memory-basic": {
             "command": "node",
-            "args": ["/absolute/path/to/trae-memory/index.js"],
+            "args": [
+              "/absolute/path/to/trae-memory/index.js"
+            ],
             "cwd": "/absolute/path/to/trae-memory"
           },
           "trae-memory-enhanced": {
             "command": "node",
-            "args": ["/absolute/path/to/trae-memory/index-enhanced.js"],
+            "args": [
+              "/absolute/path/to/trae-memory/index-enhanced.js"
+            ],
             "cwd": "/absolute/path/to/trae-memory"
           }
         }

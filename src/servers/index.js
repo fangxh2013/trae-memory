@@ -3,6 +3,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
+import { getCurrentTime } from "../config/timezone.js";
 
 const dataDir = path.resolve("./data");
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir);
@@ -38,11 +39,12 @@ mcpServer.registerTool("log_conversation", {
   },
 }, async ({ user, assistant }) => {
   const history = readJSON(historyFile, []);
-  history.push({
-    timestamp: new Date().toISOString(),
+  const record = {
+    timestamp: getCurrentTime(),
     user,
     assistant,
-  });
+  };
+  history.push(record);
   writeJSON(historyFile, history);
   return {
     content: [

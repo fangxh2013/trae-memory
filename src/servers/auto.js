@@ -1,9 +1,10 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { EventEmitter } from "events";
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
-import { EventEmitter } from "events";
+import { getCurrentTime } from "../config/timezone.js";
 
 const dataDir = path.resolve("./data");
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir);
@@ -43,11 +44,11 @@ class ContextManager extends EventEmitter {
     loadSession() {
         const session = readJSON(sessionFile, {
             id: generateId(),
-            startTime: new Date().toISOString(),
+            startTime: getCurrentTime(),
             tokenCount: 0,
             maxTokens: 128000, // 默认最大token数
             interactions: 0,
-            lastActivity: new Date().toISOString(),
+            lastActivity: getCurrentTime(),
             contextItems: []
         });
         return session;
@@ -59,11 +60,11 @@ class ContextManager extends EventEmitter {
 
     updateTokenCount(tokens) {
         this.currentSession.tokenCount += tokens;
-        this.currentSession.lastActivity = new Date().toISOString();
+        this.currentSession.lastActivity = getCurrentTime();
         this.currentSession.interactions++;
-        
+
         const usage = this.currentSession.tokenCount / this.currentSession.maxTokens;
-        
+
         if (usage >= this.contextThreshold) {
             this.emit('contextNearLimit', {
                 usage,
@@ -71,14 +72,14 @@ class ContextManager extends EventEmitter {
                 maxTokens: this.currentSession.maxTokens
             });
         }
-        
+
         this.saveSession();
     }
 
     addContextItem(item) {
         this.currentSession.contextItems.push({
             id: generateId(),
-            timestamp: new Date().toISOString(),
+            timestamp: getCurrentTime(),
             ...item
         });
         this.saveSession();
@@ -89,22 +90,22 @@ class ContextManager extends EventEmitter {
         const history = readJSON(contextFile, []);
         history.push({
             ...this.currentSession,
-            endTime: new Date().toISOString()
+            endTime: getCurrentTime()
         });
         writeJSON(contextFile, history);
 
         // 重置当前会话
         this.currentSession = {
             id: generateId(),
-            startTime: new Date().toISOString(),
+            startTime: getCurrentTime(),
             tokenCount: 0,
             maxTokens: this.currentSession.maxTokens,
             interactions: 0,
-            lastActivity: new Date().toISOString(),
+            lastActivity: getCurrentTime(),
             contextItems: []
         };
         this.saveSession();
-        
+
         this.emit('contextReset', this.currentSession);
     }
 
@@ -117,10 +118,10 @@ class ContextManager extends EventEmitter {
     getRelevantHistory(query, limit = 10) {
         const history = readJSON(historyFile, []);
         const contextHistory = readJSON(contextFile, []);
-        
+
         // 简单的关键词匹配搜索
         const searchTerms = query.toLowerCase().split(' ');
-        
+
         const relevantItems = history.filter(item => {
             const content = `${item.user} ${item.assistant}`.toLowerCase();
             return searchTerms.some(term => content.includes(term));
@@ -139,13 +140,13 @@ class TaskManager {
     createTask(taskData) {
         const task = {
             id: generateId(),
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
+            createdAt: getCurrentTime(),
+            updatedAt: getCurrentTime(),
             status: 'pending', // pending, in_progress, completed, cancelled
             priority: 'medium', // low, medium, high
             ...taskData
         };
-        
+
         this.tasks.push(task);
         this.saveTasks();
         return task;
@@ -157,7 +158,7 @@ class TaskManager {
             this.tasks[taskIndex] = {
                 ...this.tasks[taskIndex],
                 ...updates,
-                updatedAt: new Date().toISOString()
+                updatedAt: getCurrentTime()
             };
             this.saveTasks();
             return this.tasks[taskIndex];
@@ -167,19 +168,19 @@ class TaskManager {
 
     getTasks(filters = {}) {
         let filteredTasks = [...this.tasks];
-        
+
         if (filters.status) {
             filteredTasks = filteredTasks.filter(t => t.status === filters.status);
         }
-        
+
         if (filters.priority) {
             filteredTasks = filteredTasks.filter(t => t.priority === filters.priority);
         }
-        
+
         if (filters.project) {
             filteredTasks = filteredTasks.filter(t => t.project === filters.project);
         }
-        
+
         return filteredTasks.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
     }
 
@@ -192,7 +193,7 @@ class TaskManager {
         const completed = this.tasks.filter(t => t.status === 'completed').length;
         const inProgress = this.tasks.filter(t => t.status === 'in_progress').length;
         const pending = this.tasks.filter(t => t.status === 'pending').length;
-        
+
         return {
             total,
             completed,
@@ -253,7 +254,7 @@ mcpServer.registerTool("auto_log_input", {
     const history = readJSON(historyFile, []);
     const record = {
         id: generateId(),
-        timestamp: new Date().toISOString(),
+        timestamp: getCurrentTime(),
         type: 'auto_input',
         user: input,
         source,
@@ -286,18 +287,18 @@ mcpServer.registerTool("recover_memory", {
 }, async ({ query, project, includeCompleted = false, limit = 10 }) => {
     // 获取相关历史记录
     const relevantHistory = contextManager.getRelevantHistory(query, limit);
-    
+
     // 获取相关任务
     const taskFilters = { project };
     if (!includeCompleted) {
         taskFilters.status = ['pending', 'in_progress'];
     }
-    
+
     const relevantTasks = taskManager.getTasks(taskFilters).slice(0, 5);
-    
+
     // 构建恢复的记忆内容
     let memoryContent = `🧠 智能记忆恢复 - "${query}"\n\n`;
-    
+
     if (relevantHistory.length > 0) {
         memoryContent += `📚 相关历史对话 (${relevantHistory.length}条):\n`;
         relevantHistory.forEach((item, index) => {
@@ -309,7 +310,7 @@ mcpServer.registerTool("recover_memory", {
             memoryContent += '\n';
         });
     }
-    
+
     if (relevantTasks.length > 0) {
         memoryContent += `📋 相关任务 (${relevantTasks.length}条):\n`;
         relevantTasks.forEach((task, index) => {
@@ -323,15 +324,15 @@ mcpServer.registerTool("recover_memory", {
             memoryContent += `   状态: ${task.status} | 更新: ${new Date(task.updatedAt).toLocaleString()}\n\n`;
         });
     }
-    
+
     // 添加当前会话信息
     const session = contextManager.currentSession;
     memoryContent += `📊 当前会话状态:\n`;
     memoryContent += `- 会话ID: ${session.id}\n`;
     memoryContent += `- 开始时间: ${new Date(session.startTime).toLocaleString()}\n`;
     memoryContent += `- 交互次数: ${session.interactions}\n`;
-    memoryContent += `- Token使用: ${session.tokenCount}/${session.maxTokens} (${(session.tokenCount/session.maxTokens*100).toFixed(1)}%)\n`;
-    
+    memoryContent += `- Token使用: ${session.tokenCount}/${session.maxTokens} (${(session.tokenCount / session.maxTokens * 100).toFixed(1)}%)\n`;
+
     return {
         content: [{
             type: "text",
@@ -350,28 +351,28 @@ mcpServer.registerTool("manage_context", {
     },
 }, async ({ action, tokenCount, maxTokens }) => {
     const session = contextManager.currentSession;
-    
+
     if (tokenCount) {
         contextManager.updateTokenCount(tokenCount - session.tokenCount);
     }
-    
+
     if (maxTokens) {
         session.maxTokens = maxTokens;
         contextManager.saveSession();
     }
-    
+
     switch (action) {
         case "check":
             const usage = session.tokenCount / session.maxTokens;
             const status = usage >= 0.9 ? "危险" : usage >= 0.8 ? "警告" : usage >= 0.6 ? "注意" : "正常";
-            
+
             return {
                 content: [{
                     type: "text",
                     text: `📊 Context状态检查:\n- 使用率: ${(usage * 100).toFixed(1)}% (${status})\n- Token: ${session.tokenCount}/${session.maxTokens}\n- 交互次数: ${session.interactions}\n- 上次活动: ${new Date(session.lastActivity).toLocaleString()}`
                 }]
             };
-            
+
         case "reset":
             contextManager.resetContext();
             return {
@@ -380,7 +381,7 @@ mcpServer.registerTool("manage_context", {
                     text: `🔄 Context已重置\n新会话ID: ${contextManager.currentSession.id}\n开始时间: ${new Date().toLocaleString()}`
                 }]
             };
-            
+
         case "optimize":
             // 这里可以实现Context优化逻辑
             return {
@@ -389,7 +390,7 @@ mcpServer.registerTool("manage_context", {
                     text: `⚡ Context优化完成\n当前使用率: ${(session.tokenCount / session.maxTokens * 100).toFixed(1)}%`
                 }]
             };
-            
+
         default:
             throw new Error("未知的操作类型");
     }
@@ -425,23 +426,23 @@ mcpServer.registerTool("manage_tasks", {
                     text: `✅ 任务已创建\nID: ${newTask.id}\n标题: ${newTask.title || '未设置'}\n状态: ${newTask.status}\n优先级: ${newTask.priority}`
                 }]
             };
-            
+
         case "update":
             if (!taskId) throw new Error("更新任务需要提供taskId");
             const updatedTask = taskManager.updateTask(taskId, taskData);
             if (!updatedTask) throw new Error("任务不存在");
-            
+
             return {
                 content: [{
                     type: "text",
                     text: `🔄 任务已更新\nID: ${updatedTask.id}\n标题: ${updatedTask.title || '未设置'}\n状态: ${updatedTask.status}\n更新时间: ${new Date(updatedTask.updatedAt).toLocaleString()}`
                 }]
             };
-            
+
         case "list":
             const tasks = taskManager.getTasks(filters);
             let taskList = `📋 任务列表 (${tasks.length}条):\n\n`;
-            
+
             tasks.slice(0, 10).forEach((task, index) => {
                 const statusEmoji = {
                     'pending': '⏳',
@@ -453,14 +454,14 @@ mcpServer.registerTool("manage_tasks", {
                 taskList += `   ID: ${task.id} | 项目: ${task.project || '未指定'}\n`;
                 taskList += `   更新: ${new Date(task.updatedAt).toLocaleString()}\n\n`;
             });
-            
+
             return {
                 content: [{
                     type: "text",
                     text: taskList
                 }]
             };
-            
+
         case "stats":
             const stats = taskManager.getTaskStats();
             return {
@@ -469,7 +470,7 @@ mcpServer.registerTool("manage_tasks", {
                     text: `📊 任务统计:\n- 总计: ${stats.total}\n- 已完成: ${stats.completed}\n- 进行中: ${stats.inProgress}\n- 待处理: ${stats.pending}\n- 完成率: ${stats.completionRate}%`
                 }]
             };
-            
+
         default:
             throw new Error("未知的操作类型");
     }
@@ -486,19 +487,19 @@ mcpServer.registerTool("log_conversation", {
     const history = readJSON(historyFile, []);
     const record = {
         id: generateId(),
-        timestamp: new Date().toISOString(),
+        timestamp: getCurrentTime(),
         user,
         assistant,
         sessionId: contextManager.currentSession.id
     };
-    
+
     history.push(record);
     writeJSON(historyFile, history);
-    
+
     // 估算token并更新
     const estimatedTokens = Math.ceil((user.length + assistant.length) / 4);
     contextManager.updateTokenCount(estimatedTokens);
-    
+
     return {
         content: [{
             type: "text",
@@ -515,11 +516,11 @@ mcpServer.registerTool("get_history", {
 }, async ({ limit = 5 }) => {
     const history = readJSON(historyFile, []);
     const recent = history.slice(-limit);
-    
+
     return {
         content: [{
             type: "text",
-            text: `📚 最近${recent.length}条对话记录:\n\n${recent.map((item, i) => 
+            text: `📚 最近${recent.length}条对话记录:\n\n${recent.map((item, i) =>
                 `${i + 1}. [${new Date(item.timestamp).toLocaleString()}]\n用户: ${item.user}\n助手: ${item.assistant}\n`
             ).join('\n')}`
         }]
@@ -536,7 +537,7 @@ mcpServer.registerTool("save_setting", {
     const settings = readJSON(settingsFile, {});
     settings[key] = value;
     writeJSON(settingsFile, settings);
-    
+
     return {
         content: [{
             type: "text",
@@ -553,7 +554,7 @@ mcpServer.registerTool("get_setting", {
 }, async ({ key }) => {
     const settings = readJSON(settingsFile, {});
     const value = settings[key];
-    
+
     return {
         content: [{
             type: "text",

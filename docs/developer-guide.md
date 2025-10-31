@@ -5,7 +5,7 @@
 TRAE Memory Pro 采用模块化架构，支持多版本并行运行：
 
 ```
-trae-memory-pro/
+trae-memory/
 ├── index.js              # 基础版本
 ├── index-enhanced.js     # 增强版本
 ├── index-auto.js         # 自动化版本
@@ -102,8 +102,8 @@ class TaskManager {
 
 ### 1. 克隆和安装
 ```bash
-git clone https://github.com/your-username/trae-memory-pro.git
-cd trae-memory-pro
+git clone https://github.com/your-username/trae-memory.git
+cd trae-memory
 npm install
 ```
 

@@ -2,8 +2,11 @@
   "mcpServers": {
     "trae-memory-enhanced": {
       "command": "npm",
-      "args": ["run", "start:enhanced"],
-      "cwd": "/Users/felix/gitroot/memory-mcp",
+      "args": [
+        "run",
+        "start:enhanced"
+      ],
+      "cwd": "/Users/felix/gitroot/trae-memory",
       "env": {
         "NODE_ENV": "production"
       }

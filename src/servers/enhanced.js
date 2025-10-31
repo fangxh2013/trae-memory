@@ -3,6 +3,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
+import { getCurrentTime } from "../config/timezone.js";
 
 const dataDir = path.resolve("./data");
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir);
@@ -60,7 +61,7 @@ mcpServer.registerTool("log_dev_conversation", {
     const history = readJSON(historyFile, []);
     const record = {
         id: generateId(),
-        timestamp: new Date().toISOString(),
+        timestamp: getCurrentTime(),
         user,
         assistant,
         context: {
@@ -230,7 +231,7 @@ mcpServer.registerTool("export_project_data", {
     if (format === "markdown") {
         let markdown = `# ${project} 项目记录\n\n`;
         markdown += `总记录数: ${projectData.length}\n`;
-        markdown += `导出时间: ${new Date().toISOString()}\n\n`;
+        markdown += `导出时间: ${getCurrentTime()}\n\n`;
 
         projectData.forEach((record, index) => {
             markdown += `## 记录 ${index + 1} - ${record.id}\n`;
@@ -266,7 +267,7 @@ mcpServer.registerTool("export_project_data", {
         const exportFile = path.join(dataDir, `export_${project}_${Date.now()}.json`);
         writeJSON(exportFile, {
             project,
-            exportTime: new Date().toISOString(),
+            exportTime: getCurrentTime(),
             recordCount: projectData.length,
             data: projectData
         });
@@ -293,7 +294,7 @@ mcpServer.registerTool("log_conversation", {
     const history = readJSON(historyFile, []);
     history.push({
         id: generateId(),
-        timestamp: new Date().toISOString(),
+        timestamp: getCurrentTime(),
         user,
         assistant,
         context: {

@@ -1,17 +1,20 @@
 {
-  "name": "trae-memory-pro",
+  "name": "trae-memory",
   "version": "1.0.0",
   "description": "智能记忆系统，解决 AI 对话中的失忆问题 - 支持自动监听、Context 管理和智能恢复",
-  "main": "index.js",
+  "main": "src/servers/index.js",
   "scripts": {
-    "start": "node index.js",
-    "start:enhanced": "node index-enhanced.js",
-    "start:auto": "node index-auto.js",
-    "dev": "node --watch index.js",
-    "dev:enhanced": "node --watch index-enhanced.js",
-    "dev:auto": "node --watch index-auto.js",
-    "demo:integration": "node trae-integration.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/servers/index.js",
+    "start:enhanced": "node src/servers/enhanced.js",
+    "start:auto": "node src/servers/auto.js",
+    "dev": "node --watch src/servers/index.js",
+    "dev:enhanced": "node --watch src/servers/enhanced.js",
+    "dev:auto": "node --watch src/servers/auto.js",
+    "demo:integration": "node scripts/demo-integration.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:timezone": "node scripts/test-timezone.js",
+    "check:time": "node scripts/test-timezone.js",
+    "migrate:timezone": "node scripts/migrate-timezone.js"
   },
   "keywords": [
     "trae",
