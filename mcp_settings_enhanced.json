@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "memory-mcp-enhanced": {
+      "command": "npm",
+      "args": ["run", "start:enhanced"],
+      "cwd": "/Users/felix/gitroot/memory-mcp",
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}
