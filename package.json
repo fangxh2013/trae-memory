@@ -1,7 +1,7 @@
 {
-  "name": "trae-memory",
+  "name": "trae-memory-pro",
   "version": "1.0.0",
-  "description": "A Model Context Protocol (MCP) server that provides persistent memory capabilities for TRAE IDE, enabling AI assistants to remember user preferences, conversation history, and project context.",
+  "description": "智能记忆系统，解决 AI 对话中的失忆问题 - 支持自动监听、Context 管理和智能恢复",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

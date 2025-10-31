@@ -1,21 +1,27 @@
-# TRAE Memory
+# TRAE Memory Pro
+
+> 🧠 智能记忆系统，解决 AI 对话中的"失忆"问题
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org/)
-[![TRAE Compatible](https://img.shields.io/badge/TRAE-Compatible-blue)](https://trae.ai/)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D16.0.0-brightgreen.svg)](https://nodejs.org/)
+[![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-blue.svg)](https://modelcontextprotocol.io/)
 
-**为 TRAE IDE 提供智能记忆功能的 MCP 服务器**
+TRAE Memory Pro 是一个基于 Model Context Protocol (MCP) 的智能记忆管理系统，专为 TRAE AI IDE 设计。它能够自动记录、管理和恢复 AI 对话历史，确保开发过程中的上下文连续性。
 
-TRAE Memory 让你的 AI 助手拥有持久化记忆，能够记住对话历史、用户偏好和项目上下文，显著提升开发体验。
+## ✨ 核心功能
 
-## ✨ 核心特性
-
-- 🧠 **智能记忆** - 持久化对话历史和用户设定
-- 🔍 **智能搜索** - 快速检索历史信息（增强版）
-- 📊 **项目统计** - 跟踪开发活动和进度（增强版）
+- 🤖 **自动输入监听** - 自动记录 TRAE Builder 窗口输入
+- 🧠 **智能记忆恢复** - Context 重置后自动恢复历史对话  
+- ⚡ **Context 管理** - 智能检测和预警 Token 使用情况
+- 📋 **任务状态跟踪** - 自动管理开发任务的完成状态
+- 🔌 **深度集成** - 与 TRAE IDE 无缝集成
 - 🔐 **隐私保护** - 完全本地化存储，无云服务依赖
-- 🚀 **双版本支持** - 基础版和开发者增强版
-- 🤖 **自动化版本** - 自动监听输入、Context 管理、智能记忆恢复
+
+## 🎯 解决的问题
+
+✅ **自动记录 TRAE Builder 窗口输入** - 无需手动操作  
+✅ **自动获取历史输入避免"失忆"** - 智能恢复机制  
+✅ **自动检测 Context 过期并恢复记忆** - 主动管理上下文生命周期
 
 ## 🚀 快速开始
 
@@ -36,13 +42,21 @@ npm run start:auto           # 自动化版本（推荐）
 npm run demo:integration
 ```
 
-## 📖 完整文档
+## 📖 文档
 
-- [🎯 使用指南](./USAGE-GUIDE.md) - 快速上手和功能总览
-- [📚 完整使用指南](./TRAE-Memory-Complete-Guide.md) - 详细的功能说明和使用方法
-- [🤖 自动化版本指南](./TRAE-Memory-Auto-Guide.md) - 自动化功能详细说明
-- [🔧 安装配置](./INSTALLATION.md) - 详细的安装和配置步骤  
-- [👨‍💻 开发者指南](./TRAE-Memory-Enhanced-Developer-Guide.md) - 增强版功能和开发说明
+- [📋 用户指南](./docs/user-guide.md) - 详细使用说明
+- [🔧 开发者指南](./docs/developer-guide.md) - 开发和扩展
+- [📚 API 参考](./docs/api-reference.md) - 完整的 API 文档
+- [🤝 贡献指南](./CONTRIBUTING.md) - 如何参与贡献
+- [📝 变更日志](./CHANGELOG.md) - 版本历史
+
+## 🤝 贡献
+
+欢迎贡献代码！请查看 [贡献指南](./CONTRIBUTING.md)。
+
+## 📄 许可证
+
+[MIT License](./LICENSE)
 
 ⸻
 
