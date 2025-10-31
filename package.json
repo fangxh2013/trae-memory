@@ -10,10 +10,7 @@
     "dev": "node --watch src/servers/index.js",
     "dev:enhanced": "node --watch src/servers/enhanced.js",
     "dev:auto": "node --watch src/servers/auto.js",
-    "demo:integration": "node scripts/demo-integration.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "test:timezone": "node scripts/test-timezone.js",
-    "check:time": "node scripts/test-timezone.js",
+    "verify": "node scripts/verify-core.js",
     "migrate:timezone": "node scripts/migrate-timezone.js"
   },
   "keywords": [
