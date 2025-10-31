@@ -116,7 +116,7 @@ mcpServer.registerTool("get_setting", {
 async function main() {
   const transport = new StdioServerTransport();
   await mcpServer.connect(transport);
-  console.log("Memory MCP server is running...");
+  console.log("TRAE Memory server is running...");
 }
 
 main().catch((error) => {

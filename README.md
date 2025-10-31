@@ -1,11 +1,48 @@
-给 TRAE IDE 加上个人记忆的 MCP”——是最有代表性的「个人增强型 MCP」应用方向之一。
+# TRAE Memory
 
-我来一步步帮你设计并实现：
-✅ 功能说明
-✅ 文件结构
-✅ 完整 Node.js 代码
-✅ Trae 中加载方法
-✅ 扩展方向（支持用户设定、持久化历史）
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org/)
+[![TRAE Compatible](https://img.shields.io/badge/TRAE-Compatible-blue)](https://trae.ai/)
+
+**为 TRAE IDE 提供智能记忆功能的 MCP 服务器**
+
+TRAE Memory 让你的 AI 助手拥有持久化记忆，能够记住对话历史、用户偏好和项目上下文，显著提升开发体验。
+
+## ✨ 核心特性
+
+- 🧠 **智能记忆** - 持久化对话历史和用户设定
+- 🔍 **智能搜索** - 快速检索历史信息（增强版）
+- 📊 **项目统计** - 跟踪开发活动和进度（增强版）
+- 🔐 **隐私保护** - 完全本地化存储，无云服务依赖
+- 🚀 **双版本支持** - 基础版和开发者增强版
+- 🤖 **自动化版本** - 自动监听输入、Context 管理、智能记忆恢复
+
+## 🚀 快速开始
+
+```bash
+# 克隆项目
+git clone https://github.com/your-username/trae-memory.git
+cd trae-memory
+
+# 安装依赖
+npm install
+
+# 启动服务
+npm start                    # 基础版本
+npm run start:enhanced       # 增强版本（推荐开发者）
+npm run start:auto           # 自动化版本（推荐）
+
+# 运行功能演示
+npm run demo:integration
+```
+
+## 📖 完整文档
+
+- [🎯 使用指南](./USAGE-GUIDE.md) - 快速上手和功能总览
+- [📚 完整使用指南](./TRAE-Memory-Complete-Guide.md) - 详细的功能说明和使用方法
+- [🤖 自动化版本指南](./TRAE-Memory-Auto-Guide.md) - 自动化功能详细说明
+- [🔧 安装配置](./INSTALLATION.md) - 详细的安装和配置步骤  
+- [👨‍💻 开发者指南](./TRAE-Memory-Enhanced-Developer-Guide.md) - 增强版功能和开发说明
 
 ⸻
 

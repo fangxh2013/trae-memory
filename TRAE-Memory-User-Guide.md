@@ -1,4 +1,4 @@
-# Memory MCP 在 TRAE IDE 中的使用操作手册
+# TRAE Memory 在 TRAE IDE 中的使用操作手册
 
 ## 版本历史
 

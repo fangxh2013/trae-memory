@@ -1,0 +1,119 @@
+{
+  "description": "TRAE Memory 配置示例 - 适用于 TRAE IDE",
+  "examples": {
+    "basic_version": {
+      "name": "trae-memory",
+      "description": "基础版本 - 适合一般用户",
+      "config": {
+        "mcpServers": {
+          "trae-memory": {
+            "command": "node",
+            "args": ["/absolute/path/to/trae-memory/index.js"],
+            "cwd": "/absolute/path/to/trae-memory",
+            "env": {
+              "NODE_ENV": "production"
+            }
+          }
+        }
+      }
+    },
+    "enhanced_version": {
+      "name": "trae-memory-enhanced",
+      "description": "增强版本 - 适合开发者和研发团队",
+      "config": {
+        "mcpServers": {
+          "trae-memory-enhanced": {
+            "command": "node",
+            "args": ["/absolute/path/to/trae-memory/index-enhanced.js"],
+            "cwd": "/absolute/path/to/trae-memory",
+            "env": {
+              "NODE_ENV": "production",
+              "DEBUG": "trae-memory:*"
+            }
+          }
+        }
+      }
+    },
+    "auto_version": {
+      "name": "trae-memory-auto",
+      "description": "自动化版本 - 支持自动监听、Context管理和智能记忆恢复",
+      "config": {
+        "mcpServers": {
+          "trae-memory-auto": {
+            "command": "node",
+            "args": ["/absolute/path/to/trae-memory/index-auto.js"],
+            "cwd": "/absolute/path/to/trae-memory",
+            "env": {
+              "NODE_ENV": "production",
+              "AUTO_RECORD": "true",
+              "CONTEXT_THRESHOLD": "0.8",
+              "TOKEN_ESTIMATION": "true"
+            }
+          }
+        }
+      }
+    },
+    "development_config": {
+      "name": "trae-memory-dev",
+      "description": "开发环境配置 - 启用调试模式",
+      "config": {
+        "mcpServers": {
+          "trae-memory-dev": {
+            "command": "node",
+            "args": ["/absolute/path/to/trae-memory/index-enhanced.js"],
+            "cwd": "/absolute/path/to/trae-memory",
+            "env": {
+              "NODE_ENV": "development",
+              "DEBUG": "*",
+              "LOG_LEVEL": "debug"
+            }
+          }
+        }
+      }
+    },
+    "multiple_instances": {
+      "name": "trae-memory-multi",
+      "description": "多实例配置 - 同时运行基础版和增强版",
+      "config": {
+        "mcpServers": {
+          "trae-memory-basic": {
+            "command": "node",
+            "args": ["/absolute/path/to/trae-memory/index.js"],
+            "cwd": "/absolute/path/to/trae-memory"
+          },
+          "trae-memory-enhanced": {
+            "command": "node",
+            "args": ["/absolute/path/to/trae-memory/index-enhanced.js"],
+            "cwd": "/absolute/path/to/trae-memory"
+          }
+        }
+      }
+    }
+  },
+  "platform_specific": {
+    "macos": {
+      "example_path": "/Users/username/projects/trae-memory",
+      "notes": "使用绝对路径，确保 Node.js 在 PATH 中"
+    },
+    "windows": {
+      "example_path": "C:\\Users\\username\\projects\\trae-memory",
+      "notes": "Windows 路径使用反斜杠，或使用正斜杠"
+    },
+    "linux": {
+      "example_path": "/home/username/projects/trae-memory",
+      "notes": "确保文件权限正确，Node.js 版本 >= 18"
+    }
+  },
+  "common_settings": {
+    "data_directory": "./data",
+    "max_history_entries": 1000,
+    "auto_cleanup": true,
+    "backup_enabled": false
+  },
+  "troubleshooting": {
+    "path_issues": "确保使用绝对路径，避免相对路径问题",
+    "permission_errors": "检查文件和目录权限，确保 Node.js 可以读写",
+    "node_version": "要求 Node.js >= 18.0.0",
+    "port_conflicts": "MCP 使用 stdio 通信，无端口冲突问题"
+  }
+}

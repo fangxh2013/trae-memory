@@ -1,18 +1,31 @@
 {
-  "name": "memory-mcp",
+  "name": "trae-memory",
   "version": "1.0.0",
-  "description": "给 TRAE IDE 加上个人记忆的 MCP”——是最有代表性的「个人增强型 MCP」应用方向之一。",
+  "description": "A Model Context Protocol (MCP) server that provides persistent memory capabilities for TRAE IDE, enabling AI assistants to remember user preferences, conversation history, and project context.",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
     "start:enhanced": "node index-enhanced.js",
+    "start:auto": "node index-auto.js",
     "dev": "node --watch index.js",
     "dev:enhanced": "node --watch index-enhanced.js",
+    "dev:auto": "node --watch index-auto.js",
+    "demo:integration": "node trae-integration.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "trae",
+    "mcp",
+    "memory",
+    "context",
+    "ai",
+    "assistant",
+    "persistent",
+    "conversation",
+    "history"
+  ],
+  "author": "TRAE Community",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.20.2",

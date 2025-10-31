@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "memory-mcp-enhanced": {
+    "trae-memory-enhanced": {
       "command": "npm",
       "args": ["run", "start:enhanced"],
       "cwd": "/Users/felix/gitroot/memory-mcp",

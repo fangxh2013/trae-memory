@@ -375,7 +375,7 @@ mcpServer.registerTool("get_setting", {
 async function main() {
     const transport = new StdioServerTransport();
     await mcpServer.connect(transport);
-    console.log("Enhanced Memory MCP server is running...");
+    console.log("Enhanced TRAE Memory server is running...");
 }
 
 main().catch((error) => {
