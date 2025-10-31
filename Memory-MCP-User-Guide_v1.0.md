@@ -5,6 +5,7 @@
 | 版本号 | 修改日期 | 修改内容 | 修改人 |
 |--------|----------|----------|--------|
 | v1.0 | 2024-10-31 | 初始版本，包含完整的安装配置和使用指南 | Felix |
+| v1.1 | 2024-10-31 | 按照标准 mcpServers 格式完善配置部分，添加详细的配置示例和故障排除指南 | Felix |
 
 ---
 
@@ -259,58 +260,206 @@ npm start
 
 ## 4. TRAE IDE 配置
 
-### 4.1 打开 MCP 管理器
+### 4.1 配置文件位置
+
+TRAE IDE 的 MCP 配置文件通常位于以下位置：
+
+- **macOS**: `~/Library/Application Support/Trae/mcp_settings.json`
+- **Windows**: `%APPDATA%\Trae\mcp_settings.json`
+- **Linux**: `~/.config/Trae/mcp_settings.json`
+
+### 4.2 标准 MCP 配置格式
+
+#### 方式一：直接运行 Node.js 脚本
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "node",
+      "args": [
+        "/Users/felix/gitroot/memory-mcp/index.js"
+      ],
+      "cwd": "/Users/felix/gitroot/memory-mcp"
+    }
+  }
+}
+```
+
+#### 方式二：使用 npm 脚本（推荐）
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npm",
+      "args": [
+        "start"
+      ],
+      "cwd": "/Users/felix/gitroot/memory-mcp"
+    }
+  }
+}
+```
+
+#### 方式三：使用 npx 运行（适用于全局安装）
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "memory-mcp"
+      ]
+    }
+  }
+}
+```
+
+### 4.3 配置步骤
+
+#### 步骤 1：打开配置文件
 
 1. 启动 TRAE IDE
-2. 打开 **设置** → **MCP Providers**
-3. 点击 **添加新的 MCP Provider**
+2. 打开 **设置** → **MCP Settings** 或直接编辑配置文件
+3. 如果文件不存在，创建新的 `mcp_settings.json` 文件
 
-### 4.2 配置 MCP Provider
+#### 步骤 2：添加 Memory MCP 配置
 
-#### 方式一：基本配置
-
-```yaml
-名称: memory-mcp
-描述: 个人记忆和对话历史管理
-命令: node
-参数: ["/完整路径/memory-mcp/index.js"]
-工作目录: /完整路径/memory-mcp
-```
-
-#### 方式二：JSON 配置
+将以下配置添加到 `mcpServers` 对象中：
 
 ```json
 {
-  "name": "memory-mcp",
-  "description": "记录对话历史与用户设定的 MCP",
-  "command": "node",
-  "args": ["/Users/felix/gitroot/memory-mcp/index.js"],
-  "cwd": "/Users/felix/gitroot/memory-mcp",
-  "env": {}
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npm",
+      "args": ["start"],
+      "cwd": "/Users/felix/gitroot/memory-mcp",
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
 }
 ```
 
-#### 方式三：使用 npm 脚本
+#### 步骤 3：完整配置示例
 
 ```json
 {
-  "name": "memory-mcp",
-  "command": "npm",
-  "args": ["start"],
-  "cwd": "/Users/felix/gitroot/memory-mcp"
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npm",
+      "args": ["start"],
+      "cwd": "/Users/felix/gitroot/memory-mcp",
+      "env": {
+        "NODE_ENV": "production"
+      }
+    },
+    "other-mcp-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "other-mcp-package"
+      ]
+    }
+  }
 }
 ```
 
-### 4.3 启用 MCP
+### 4.4 启用和验证 MCP
 
-1. 保存配置
-2. 重启 TRAE IDE
-3. 在 MCP 管理器中确认 `memory-mcp` 状态为 **已连接**
+#### 步骤 1：保存配置文件
 
-> ⚠️ **注意事项**
-> - 确保使用绝对路径
-> - 检查文件权限，确保 TRAE 可以读写项目目录
-> - 如果配置失败，查看 TRAE 的错误日志
+1. 保存 `mcp_settings.json` 配置文件
+2. 确保 JSON 格式正确（可使用 JSON 验证工具检查）
+
+#### 步骤 2：重启 TRAE IDE
+
+1. 完全关闭 TRAE IDE
+2. 重新启动 TRAE IDE
+3. 等待 MCP 服务器自动加载
+
+#### 步骤 3：验证连接状态
+
+1. 打开 **设置** → **MCP Settings** 或 **MCP 管理器**
+2. 确认 `memory-mcp` 状态显示为 **已连接** 或 **Running**
+3. 查看连接日志，确保没有错误信息
+
+#### 步骤 4：测试功能
+
+在 TRAE 的 AI 对话中输入测试命令：
+
+```
+请帮我测试 memory-mcp 是否正常工作，保存一条测试记录。
+```
+
+如果 AI 助手能够成功调用 Memory MCP 的工具，说明配置成功。
+
+### 4.5 配置验证清单
+
+在配置完成后，请检查以下项目：
+
+- [ ] **路径正确性**：确保 `cwd` 路径指向正确的项目目录
+- [ ] **文件权限**：确保 TRAE 有读写项目目录的权限
+- [ ] **依赖安装**：确认 `node_modules` 目录存在且完整
+- [ ] **Node.js 版本**：确认 Node.js 版本符合要求（≥18.0.0）
+- [ ] **JSON 格式**：确认配置文件 JSON 格式正确
+- [ ] **服务状态**：确认 MCP 服务器状态为已连接
+
+### 4.6 常见配置问题
+
+#### 问题 1：路径错误
+
+**症状**：MCP 无法启动，显示"文件未找到"错误
+
+**解决方案**：
+```json
+// 错误示例
+"cwd": "~/gitroot/memory-mcp"
+
+// 正确示例
+"cwd": "/Users/felix/gitroot/memory-mcp"
+```
+
+#### 问题 2：权限不足
+
+**症状**：MCP 启动失败，显示权限错误
+
+**解决方案**：
+```bash
+# 检查并修复权限
+chmod 755 /Users/felix/gitroot/memory-mcp
+chmod +x /Users/felix/gitroot/memory-mcp/index.js
+```
+
+#### 问题 3：端口冲突
+
+**症状**：MCP 启动失败，显示端口被占用
+
+**解决方案**：
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npm",
+      "args": ["start"],
+      "cwd": "/Users/felix/gitroot/memory-mcp",
+      "env": {
+        "PORT": "3001"
+      }
+    }
+  }
+}
+```
+
+> ⚠️ **重要提醒**
+> - 始终使用绝对路径，避免相对路径导致的问题
+> - 配置修改后必须重启 TRAE IDE 才能生效
+> - 如遇到问题，查看 TRAE 的错误日志获取详细信息
+> - 建议先在命令行测试 MCP 服务器能否正常启动
 
 ---
 
@@ -577,7 +726,202 @@ A: 可以在 `index.js` 中添加新的 `registerTool` 调用来扩展功能。
 
 ---
 
-## 📞 技术支持
+## � 附录：完整配置文件示例
+
+### A.1 标准 mcp_settings.json 模板
+
+#### 基础配置（推荐）
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npm",
+      "args": ["start"],
+      "cwd": "/Users/felix/gitroot/memory-mcp",
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}
+```
+
+#### 多服务器配置示例
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npm",
+      "args": ["start"],
+      "cwd": "/Users/felix/gitroot/memory-mcp",
+      "env": {
+        "NODE_ENV": "production",
+        "LOG_LEVEL": "info"
+      }
+    },
+    "file-manager-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "file-manager-mcp"
+      ]
+    },
+    "database-mcp": {
+      "command": "node",
+      "args": [
+        "/path/to/database-mcp/server.js"
+      ],
+      "cwd": "/path/to/database-mcp",
+      "env": {
+        "DB_HOST": "localhost",
+        "DB_PORT": "5432"
+      }
+    }
+  }
+}
+```
+
+#### 开发环境配置
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npm",
+      "args": ["run", "dev"],
+      "cwd": "/Users/felix/gitroot/memory-mcp",
+      "env": {
+        "NODE_ENV": "development",
+        "DEBUG": "true",
+        "LOG_LEVEL": "debug"
+      }
+    }
+  }
+}
+```
+
+### A.2 不同操作系统的路径示例
+
+#### macOS 配置
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npm",
+      "args": ["start"],
+      "cwd": "/Users/username/Projects/memory-mcp"
+    }
+  }
+}
+```
+
+#### Windows 配置
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npm",
+      "args": ["start"],
+      "cwd": "C:\\Users\\username\\Projects\\memory-mcp"
+    }
+  }
+}
+```
+
+#### Linux 配置
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npm",
+      "args": ["start"],
+      "cwd": "/home/username/projects/memory-mcp"
+    }
+  }
+}
+```
+
+### A.3 高级配置选项
+
+#### 带环境变量的完整配置
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "npm",
+      "args": ["start"],
+      "cwd": "/Users/felix/gitroot/memory-mcp",
+      "env": {
+        "NODE_ENV": "production",
+        "LOG_LEVEL": "info",
+        "DATA_DIR": "./data",
+        "MAX_HISTORY_ENTRIES": "1000",
+        "BACKUP_ENABLED": "true",
+        "BACKUP_INTERVAL": "24h"
+      }
+    }
+  }
+}
+```
+
+#### 使用自定义启动脚本
+
+```json
+{
+  "mcpServers": {
+    "memory-mcp": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "cd /Users/felix/gitroot/memory-mcp && npm start"
+      ]
+    }
+  }
+}
+```
+
+### A.4 配置文件位置参考
+
+| 操作系统 | 配置文件路径 |
+|----------|--------------|
+| macOS | `~/Library/Application Support/Trae/mcp_settings.json` |
+| Windows | `%APPDATA%\Trae\mcp_settings.json` |
+| Linux | `~/.config/Trae/mcp_settings.json` |
+
+### A.5 配置验证命令
+
+#### 验证 JSON 格式
+
+```bash
+# 使用 jq 验证 JSON 格式
+cat mcp_settings.json | jq .
+
+# 使用 Node.js 验证
+node -e "console.log(JSON.parse(require('fs').readFileSync('mcp_settings.json', 'utf8')))"
+```
+
+#### 测试 MCP 服务器启动
+
+```bash
+# 进入项目目录
+cd /Users/felix/gitroot/memory-mcp
+
+# 测试启动
+npm start
+
+# 或者直接运行
+node index.js
+```
+
+---
+
+## �� 技术支持
 
 如果在使用过程中遇到问题，可以：
 
@@ -588,6 +932,6 @@ A: 可以在 `index.js` 中添加新的 `registerTool` 调用来扩展功能。
 
 ---
 
-**文档版本**：v1.0  
+**文档版本**：v1.1  
 **最后更新**：2024-10-31  
 **维护者**：Felix

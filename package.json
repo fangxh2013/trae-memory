@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "node --inspect index.js",
+    "start:enhanced": "node index-enhanced.js",
+    "dev": "node --watch index.js",
+    "dev:enhanced": "node --watch index-enhanced.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
