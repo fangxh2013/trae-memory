@@ -4,6 +4,8 @@
   "description": "给 TRAE IDE 加上个人记忆的 MCP”——是最有代表性的「个人增强型 MCP」应用方向之一。",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
+    "dev": "node --inspect index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
