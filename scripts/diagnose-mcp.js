@@ -50,7 +50,7 @@ function checkProcessStatus() {
     console.log('\n🔄 2. 检查 MCP 服务器进程');
 
     try {
-        const processes = execSync('ps aux | grep "auto.js" | grep -v grep', { encoding: 'utf8' });
+        const processes = execSync('ps aux | grep "index.js" | grep -v grep', { encoding: 'utf8' });
         if (processes.trim()) {
             console.log('✅ MCP 服务器进程正在运行:');
             console.log(processes.trim());
@@ -80,7 +80,7 @@ function checkPortUsage() {
 function testMCPServer() {
     console.log('\n🧪 4. 测试 MCP 服务器响应');
 
-    const serverPath = path.join(__dirname, '../src/servers/auto.js');
+    const serverPath = path.join(__dirname, '../src/servers/index.js');
 
     if (fs.existsSync(serverPath)) {
         console.log('✅ 服务器文件存在:', serverPath);

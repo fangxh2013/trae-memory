@@ -1,9 +1,9 @@
 {
   "mcpServers": {
-    "trae-memory-auto": {
+    "trae-memory": {
       "command": "node",
       "args": [
-        "/Users/felix/gitroot/trae-memory/src/servers/auto.js"
+        "/Users/felix/gitroot/trae-memory/src/servers/index.js"
       ],
       "cwd": "/Users/felix/gitroot/trae-memory",
       "env": {

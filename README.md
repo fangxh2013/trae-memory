@@ -1,334 +1,464 @@
-# TRAE Memory
+# 🧠 TRAE Memory - 智能记忆系统
 
-> 🧠 智能记忆系统，为 TRAE AI IDE 提供持久化对话记忆和上下文管理
+> **TRAE IDE 专用的智能记忆系统，自动记录对话历史、智能上下文管理和任务跟踪**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
-[![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-blue.svg)](https://modelcontextprotocol.io/)
+## ✨ 核心特性
 
-TRAE Memory 是一个基于 Model Context Protocol (MCP) 的智能记忆管理系统，专为 TRAE AI IDE 设计。它能够自动记录、管理和恢复 AI 对话历史，确保开发过程中的上下文连续性，彻底解决 AI 助手的"失忆"问题。
+### 🤖 自动记录
+- **智能监听**：自动捕获 TRAE Builder 中的用户输入
+- **上下文分析**：智能分析对话内容和重要性
+- **无感知记录**：后台自动保存，不干扰工作流程
 
-## ✨ 核心功能
+### 📚 记忆管理
+- **对话历史**：完整保存用户与助手的对话记录
+- **智能检索**：快速查找历史对话和重要信息
+- **个性化设置**：保存用户偏好和配置
 
-- 🤖 **自动输入记录** - 实时监听并记录 TRAE Builder 窗口的所有用户输入
-- 🧠 **智能记忆恢复** - Context 重置后基于关键词和项目上下文自动恢复相关历史
-- ⚡ **Context 生命周期管理** - 智能检测 Token 使用情况，预警并优化上下文
-- 📋 **任务状态跟踪** - 自动识别和管理开发任务的完成状态
-- 🔌 **深度集成** - 与 TRAE IDE 无缝集成，零配置启用
-- 🔐 **隐私保护** - 完全本地化存储，无云服务依赖，保护代码隐私
-
-## 🎯 解决的问题
-
-| 问题 | 解决方案 |
-|------|----------|
-| ❌ AI 助手频繁"失忆" | ✅ 自动记录所有对话历史 |
-| ❌ Context 重置后丢失上下文 | ✅ 智能恢复相关历史记录 |
-| ❌ 手动管理对话历史繁琐 | ✅ 全自动化记录和管理 |
-| ❌ Token 超限导致对话中断 | ✅ 主动监控和优化 Token 使用 |
-| ❌ 项目上下文缺失 | ✅ 项目感知的智能记忆系统 |
+### 🎯 智能功能
+- **上下文恢复**：智能恢复中断的对话上下文
+- **任务管理**：跟踪和管理开发任务
+- **记忆优化**：自动清理和优化存储空间
 
 ## 🚀 快速开始
 
-### 系统要求
-
-- **Node.js** >= 18.0.0
-- **npm** >= 8.0.0
-- **TRAE AI IDE** (支持 MCP 协议)
-
-### 安装
-
+### 1. 安装依赖
 ```bash
-# 克隆项目
-git clone https://github.com/your-username/trae-memory.git
-cd trae-memory
-
-# 安装依赖
 npm install
 ```
 
-### 启动服务
+### 2. 启动服务
 
+#### 方式一：使用管理脚本（推荐）
 ```bash
-# 自动化版本（推荐）- 包含完整的输入记忆机制
-npm run start:auto
+# 启动服务
+./scripts/server.sh start
 
-# 增强版本 - 包含高级搜索和统计功能
-npm run start:enhanced
+# 查看状态
+./scripts/server.sh status
 
-# 基础版本 - 仅包含核心记忆功能
-npm start
+# 查看日志
+./scripts/server.sh logs
+
+# 停止服务
+./scripts/server.sh stop
+
+# 重启服务
+./scripts/server.sh restart
 ```
 
-### 配置 TRAE IDE
-
-#### 方法一：使用自动配置脚本（推荐）
-
+#### 方式二：直接启动
 ```bash
-# 运行自动配置脚本
-./scripts/setup-trae-mcp.sh
+node src/servers/index.js
 ```
 
-#### 方法二：手动配置
+### 3. 配置 TRAE IDE
 
-在 TRAE IDE 的 MCP 设置中添加以下配置：
+在 TRAE IDE 设置中添加 MCP 服务器配置：
 
 ```json
 {
   "mcpServers": {
-    "trae-memory-auto": {
+    "trae-memory": {
       "command": "node",
-      "args": ["/absolute/path/to/trae-memory/src/servers/auto.js"],
-      "cwd": "/absolute/path/to/trae-memory",
+      "args": [
+        "/path/to/trae-memory/src/servers/index.js"
+      ],
+      "cwd": "/path/to/trae-memory",
       "env": {
         "NODE_ENV": "production",
         "AUTO_RECORD": "true",
         "CONTEXT_THRESHOLD": "0.8",
-        "TOKEN_ESTIMATION": "true",
-        "TIMEZONE": "Asia/Shanghai"
+        "TOKEN_ESTIMATION": "true"
       }
     }
   }
 }
 ```
 
-> **重要提示**：配置完成后需要完全重启 TRAE IDE 以使配置生效。
+### 4. 重启 TRAE IDE
+重启 TRAE IDE 以加载 MCP 服务器配置。
 
-## 📖 使用指南
+## 📖 详细使用教程
 
-### 基本使用
+### 基础功能使用
 
-1. **启动服务**：运行 `npm run start:auto`
-2. **配置 TRAE**：按照上述步骤配置 TRAE IDE
-3. **重启 TRAE**：完全重启 TRAE IDE
-4. **开始使用**：在 TRAE Builder 中正常输入，系统会自动记录
-
-### 核心功能说明
-
-#### 🤖 自动输入记录
-
-系统会自动监听 TRAE Builder 窗口的用户输入，无需任何手动操作：
-
+#### 1. 记录输入内容
+当你在TRAE Builder中输入内容时，系统会自动记录：
 ```javascript
-// 自动触发记录
-auto_log_input({
-    input: "用户在 Builder 中的输入内容",
-    source: "builder",
-    project: "当前项目名称",
-    files: ["相关文件列表"],
-    estimatedTokens: 150
-});
+// 自动调用
+log_input({
+  input: "你的输入内容",
+  source: "builder", // 或 "chat", "terminal"
+  project: "项目名称",
+  files: ["相关文件路径"],
+  estimatedTokens: 100
+})
 ```
 
-#### 🧠 智能记忆恢复
-
-当 Context 重置或需要相关历史时，系统会智能检索：
-
+#### 2. 记录对话内容
 ```javascript
-// 智能恢复相关记忆
-recover_memory({
-    query: "当前讨论的主题或问题",
-    limit: 10,
-    includeCompleted: false
-});
+// 记录完整对话
+log_chat({
+  user_input: "用户问题",
+  assistant_response: "助手回复",
+  conversation_id: "会话ID",
+  metadata: {
+    source: "chat",
+    project: "项目名称",
+    files: ["file1.js", "file2.js"],
+    tokens: 150
+  }
+})
 ```
 
-#### ⚡ Context 管理
-
-主动监控 Token 使用情况，防止上下文溢出：
-
+#### 3. 获取历史记录
 ```javascript
-// Context 状态管理
-manage_context({
-    action: "check",
-    tokenCount: 3500,
-    maxTokens: 4000
-});
+// 获取最近5条记录
+get_history({ limit: 5 })
+
+// 获取最近10条记录
+get_history({ limit: 10 })
 ```
 
-### 环境变量配置
+#### 4. 智能记忆恢复
+```javascript
+// 根据当前上下文恢复相关记忆
+recall({
+  query: "React组件优化",
+  project: "my-react-app",
+  includeCompleted: false,
+  limit: 10
+})
+```
 
-| 变量名 | 描述 | 默认值 |
-|--------|------|--------|
-| `AUTO_RECORD` | 启用自动记录 | `true` |
-| `CONTEXT_THRESHOLD` | Context 预警阈值 | `0.8` |
-| `TOKEN_ESTIMATION` | 启用 Token 估算 | `true` |
-| `TIMEZONE` | 时区设置 | `Asia/Shanghai` |
-| `DEBUG` | 调试模式 | `false` |
+### 高级功能使用
 
-## 🏗️ 项目结构
+#### 1. Context管理
+```javascript
+// 检查Context状态
+context({ action: "check" })
+
+// 重置Context
+context({ action: "reset" })
+
+// 优化Context
+context({ 
+  action: "optimize",
+  tokenCount: 50000,
+  maxTokens: 128000
+})
+```
+
+#### 2. 任务管理
+```javascript
+// 创建任务
+tasks({
+  action: "create",
+  taskData: {
+    title: "实现用户登录功能",
+    description: "添加JWT认证和用户验证",
+    status: "pending",
+    priority: "high",
+    project: "web-app",
+    tags: ["authentication", "security"]
+  }
+})
+
+// 更新任务
+tasks({
+  action: "update",
+  taskId: "task_id_here",
+  taskData: {
+    status: "completed"
+  }
+})
+
+// 查看任务列表
+tasks({
+  action: "list",
+  filters: {
+    status: "pending",
+    priority: "high"
+  }
+})
+
+// 获取任务统计
+tasks({ action: "stats" })
+```
+
+#### 3. 文件管理
+```javascript
+// 查看文件状态
+files({ action: "status" })
+
+// 清理旧文件（30天前的文件）
+files({ 
+  action: "clean",
+  days: 30
+})
+
+// 归档所有数据
+files({ action: "archive" })
+
+// 优化文件（只保留最近100条记录）
+files({ 
+  action: "optimize",
+  maxFiles: 100
+})
+```
+
+#### 4. 设置管理
+```javascript
+// 保存设置
+save_setting({
+  key: "theme",
+  value: "dark"
+})
+
+// 读取设置
+get_setting({ key: "theme" })
+```
+
+### 服务管理
+
+#### 使用管理脚本
+```bash
+# 查看帮助
+./scripts/server.sh
+
+# 启动服务（后台运行）
+./scripts/server.sh start
+
+# 查看详细状态
+./scripts/server.sh status
+
+# 实时监控日志
+./scripts/server.sh monitor
+
+# 查看最近日志
+./scripts/server.sh logs
+
+# 重启服务
+./scripts/server.sh restart
+
+# 停止服务
+./scripts/server.sh stop
+```
+
+#### 日志文件位置
+- 服务日志：`logs/server.log`
+- PID文件：`.server.pid`
+
+### 数据管理
+
+#### 数据文件结构
+```
+data/
+├── history.json      # 对话历史记录
+├── settings.json     # 用户设置
+├── context.json      # Context状态
+├── tasks.json        # 任务列表
+├── session.json      # 会话信息
+└── archive/          # 归档文件夹
+    ├── backup_2024-10-31.json
+    └── history_archive_*.json
+```
+
+#### 数据备份与恢复
+```bash
+# 手动备份
+cp -r data/ backup_$(date +%Y%m%d)/
+
+# 使用内置归档功能
+# 通过 manage_files({ action: "archive" }) 调用
+```
+
+### 故障排除
+
+#### 常见问题
+
+1. **服务无法启动**
+   ```bash
+   # 检查端口占用
+   lsof -i :3000
+   
+   # 查看详细错误
+   ./scripts/server.sh logs
+   ```
+
+2. **记录功能不工作**
+   ```bash
+   # 检查服务状态
+   ./scripts/server.sh status
+   
+   # 重启服务
+   ./scripts/server.sh restart
+   ```
+
+3. **文件权限问题**
+   ```bash
+   # 修复权限
+   chmod -R 755 data/
+   chmod +x scripts/server.sh
+   ```
+
+4. **内存使用过高**
+   ```javascript
+   // 优化文件
+   manage_files({ action: "optimize", maxFiles: 50 })
+   
+   // 清理旧文件
+   manage_files({ action: "clean", days: 7 })
+   ```
+
+#### 调试模式
+```bash
+# 启动时显示详细日志
+DEBUG=* node src/servers/index.js
+
+# 或使用脚本监控
+./scripts/server.sh monitor
+```
+
+### 性能优化建议
+
+1. **定期清理数据**
+   - 每周运行一次文件清理
+   - 设置合理的保留天数（建议30天）
+
+2. **监控文件大小**
+   - history.json 超过10MB时进行优化
+   - 使用归档功能备份重要数据
+
+3. **合理设置参数**
+   - maxFiles: 100-500（根据使用频率）
+   - days: 7-30（根据存储需求）
+
+4. **监控系统资源**
+   ```bash
+   # 查看进程资源使用
+   ./scripts/server.sh status
+   ```
+
+## 🛠️ 可用工具
+
+### 📝 对话管理
+- **`auto_log_input`** - 自动记录 Builder 输入（自动触发）
+- **`log_conversation`** - 手动记录对话
+- **`get_history`** - 获取历史记录
+
+### 🧠 记忆功能
+- **`recover_memory`** - 智能恢复上下文
+- **`manage_context`** - 管理上下文信息
+- **`manage_tasks`** - 管理任务列表
+
+### ⚙️ 设置管理
+- **`save_setting`** - 保存用户设置
+- **`get_setting`** - 获取用户设置
+
+## 📁 项目结构
 
 ```
 trae-memory/
 ├── src/
-│   ├── servers/           # MCP 服务器
-│   │   ├── index.js       # 基础版本
-│   │   ├── enhanced.js    # 增强版本
-│   │   └── auto.js        # 自动化版本
-│   ├── config/            # 配置文件
-│   │   └── timezone.js    # 时区配置
-│   └── utils/             # 工具函数
-├── data/                  # 数据存储目录
-│   ├── history.json       # 对话历史
-│   ├── context.json       # 上下文信息
-│   ├── session.json       # 会话数据
-│   └── tasks.json         # 任务状态
-├── config/                # 配置示例
-│   ├── mcp-config-examples.json
-│   ├── mcp_settings_complete.json
-│   └── mcp_settings_enhanced.json
-├── scripts/               # 工具脚本
-│   ├── setup-trae-mcp.sh  # 自动配置脚本
-│   ├── demo-integration.js # 功能演示
-│   └── test-timezone.js   # 时区测试
-├── package.json           # 项目配置
-└── README.md             # 项目文档
+│   ├── servers/
+│   │   └── index.js          # 主服务器文件
+│   ├── config/
+│   │   └── timezone.js       # 时区配置
+│   └── utils/                # 工具函数
+├── data/                     # 数据存储目录
+│   ├── history.json         # 对话历史
+│   ├── session.json         # 会话信息
+│   ├── context.json         # 上下文数据
+│   ├── settings.json        # 用户设置
+│   └── tasks.json           # 任务列表
+├── config/                   # 配置示例
+├── scripts/                  # 工具脚本
+└── package.json
 ```
 
-## 🔧 可用工具
+## 🔧 环境变量
 
-### 自动化版本工具
+| 变量名 | 默认值 | 说明 |
+|--------|--------|------|
+| `NODE_ENV` | `development` | 运行环境 |
+| `AUTO_RECORD` | `true` | 是否启用自动记录 |
+| `CONTEXT_THRESHOLD` | `0.8` | 上下文重要性阈值 |
+| `TOKEN_ESTIMATION` | `true` | 是否启用 Token 估算 |
 
-| 工具名称 | 描述 | 主要参数 |
-|---------|------|----------|
-| `auto_log_input` | 自动记录用户输入 | `input`, `source`, `project` |
-| `recover_memory` | 智能恢复相关记忆 | `query`, `limit`, `includeCompleted` |
-| `manage_context` | 管理 Context 状态 | `action`, `tokenCount`, `maxTokens` |
-| `manage_tasks` | 管理开发任务 | `action`, `taskData`, `taskId` |
-| `log_conversation` | 记录对话历史 | `user`, `assistant` |
-| `get_history` | 获取历史记录 | `limit` |
-| `save_setting` | 保存用户设置 | `key`, `value` |
-| `get_setting` | 读取用户设置 | `key` |
+## 📊 数据格式
 
-### 增强版本额外工具
-
-| 工具名称 | 描述 | 主要参数 |
-|---------|------|----------|
-| `search_history` | 搜索历史记录 | `query`, `project`, `tags` |
-| `get_project_stats` | 获取项目统计 | `project`, `days` |
-| `export_project_data` | 导出项目数据 | `project`, `format` |
-
-## 💡 使用示例
-
-### 记录对话
-
-```javascript
-// 基础对话记录
-await mcpClient.callTool("log_conversation", {
-  user: "如何优化这个函数的性能？",
-  assistant: "可以通过以下几种方式优化..."
-});
-
-// 自动输入记录（自动触发）
-await mcpClient.callTool("auto_log_input", {
-  input: "帮我重构这个组件",
-  source: "builder",
-  project: "my-react-app",
-  files: ["src/components/UserList.jsx"],
-  estimatedTokens: 120
-});
+### 对话历史 (history.json)
+```json
+[
+  {
+    "timestamp": "2024-01-01T12:00:00.000Z",
+    "user": "用户输入内容",
+    "assistant": "助手回复内容"
+  }
+]
 ```
 
-### 智能记忆恢复
-
-```javascript
-// 恢复相关历史
-const memory = await mcpClient.callTool("recover_memory", {
-  query: "React 组件优化",
-  limit: 5,
-  includeCompleted: false
-});
-
-console.log("恢复的相关记忆:", memory.content);
-```
-
-### Context 管理
-
-```javascript
-// 检查 Context 状态
-const status = await mcpClient.callTool("manage_context", {
-  action: "check",
-  tokenCount: 3500,
-  maxTokens: 4000
-});
-
-if (status.content.needsOptimization) {
-  // 自动优化 Context
-  await mcpClient.callTool("manage_context", {
-    action: "optimize"
-  });
+### 用户设置 (settings.json)
+```json
+{
+  "language": "zh-CN",
+  "theme": "dark",
+  "auto_save": true
 }
 ```
 
-## 🛠️ 开发
+## 🧪 测试和诊断
 
-### 开发模式
-
+### 运行测试
 ```bash
-# 开发模式（自动重启）
-npm run dev:auto        # 自动化版本
-npm run dev:enhanced    # 增强版本
-npm run dev             # 基础版本
+npm test
 ```
 
-### 功能演示
-
+### 诊断连接
 ```bash
-# 运行集成演示
-npm run demo:integration
-
-# 测试时区配置
-npm run test:timezone
+npm run diagnose
 ```
 
-### 调试
-
+### 验证核心功能
 ```bash
-# 启用调试模式
-DEBUG=trae-memory:* npm run start:auto
-
-# 检查时区配置
-npm run check:time
+npm run verify
 ```
 
-## 🔮 路线图
+## 🔍 故障排除
 
-| 功能 | 描述 | 状态 |
-|------|------|------|
-| 🕐 自动限流 | 历史记录超过阈值时自动截断 | ✅ 已实现 |
-| 🗃️ SQLite 存储 | 使用 SQLite 替代 JSON 文件存储 | 🔄 计划中 |
-| 🔍 语义检索 | 基于 embedding 的智能搜索 | 🔄 计划中 |
-| 🧑‍💻 Web UI | 提供 Web 界面管理历史记录 | 🔄 计划中 |
-| ☁️ 云同步 | 可选的云端数据同步功能 | 🔄 计划中 |
-| 🔌 插件系统 | 支持第三方插件扩展 | 🔄 计划中 |
+### 1. MCP 服务器无法连接
+- 检查 TRAE IDE 中的 MCP 配置
+- 确认文件路径正确
+- 重启 TRAE IDE
+
+### 2. 自动记录不工作
+- 确认 `AUTO_RECORD` 环境变量为 `true`
+- 检查 TRAE IDE 是否正确连接到 MCP 服务器
+- 查看 TRAE IDE 开发者工具中的错误信息
+
+### 3. 数据文件权限问题
+```bash
+chmod 755 data/
+chmod 644 data/*.json
+```
+
+## 📝 更新日志
+
+### v2.0.0 (当前版本)
+- 🎯 简化架构，只保留自动版本
+- 🚀 优化性能和稳定性
+- 📚 完善文档和示例
+- 🔧 改进配置和部署流程
 
 ## 🤝 贡献
 
-我们欢迎所有形式的贡献！请查看 [贡献指南](./CONTRIBUTING.md) 了解详细信息。
-
-### 贡献方式
-
-- 🐛 报告 Bug
-- 💡 提出新功能建议
-- 📝 改进文档
-- 🔧 提交代码修复
-- ⭐ 给项目点星支持
+欢迎提交 Issue 和 Pull Request！
 
 ## 📄 许可证
 
-本项目采用 [MIT 许可证](./LICENSE)。
-
-## 🙏 致谢
-
-- [Model Context Protocol](https://modelcontextprotocol.io/) - 提供强大的协议支持
-- [TRAE AI IDE](https://trae.ai/) - 优秀的 AI 开发环境
-- 所有贡献者和用户的支持
+MIT License - 详见 [LICENSE](LICENSE) 文件。
 
 ---
 
-<div align="center">
-
-**🌟 如果这个项目对你有帮助，请给我们一个 Star！**
-
-[⭐ Star this repo](https://github.com/your-username/trae-memory) | [🐛 Report Bug](https://github.com/your-username/trae-memory/issues) | [💡 Request Feature](https://github.com/your-username/trae-memory/issues)
-
-</div>
+**🎉 享受智能记忆带来的便利！**

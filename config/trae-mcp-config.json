@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "trae-memory": {
+      "command": "node",
+      "args": [
+        "/Users/felix/gitroot/trae-memory/src/servers/index.js"
+      ],
+      "cwd": "/Users/felix/gitroot/trae-memory",
+      "env": {
+        "NODE_ENV": "production",
+        "AUTO_RECORD": "true",
+        "CONTEXT_THRESHOLD": "0.8",
+        "TOKEN_ESTIMATION": "true"
+      }
+    }
+  }
+}

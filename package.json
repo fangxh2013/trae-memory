@@ -1,17 +1,12 @@
 {
   "name": "trae-memory",
-  "version": "1.0.0",
-  "description": "智能记忆系统，解决 AI 对话中的失忆问题 - 支持自动监听、Context 管理和智能恢复",
+  "version": "2.0.0",
+  "description": "TRAE IDE 智能记忆系统 - 自动记录对话历史、智能上下文管理和任务跟踪",
   "main": "src/servers/index.js",
   "scripts": {
     "start": "node src/servers/index.js",
-    "start:enhanced": "node src/servers/enhanced.js",
-    "start:auto": "node src/servers/auto.js",
-    "dev": "node --watch src/servers/index.js",
-    "dev:enhanced": "node --watch src/servers/enhanced.js",
-    "dev:auto": "node --watch src/servers/auto.js",
-    "verify": "node scripts/verify-core.js",
-    "migrate:timezone": "node scripts/migrate-timezone.js"
+    "diagnose": "node scripts/diagnose-mcp.js",
+    "verify": "node scripts/verify-core.js"
   },
   "keywords": [
     "trae",
